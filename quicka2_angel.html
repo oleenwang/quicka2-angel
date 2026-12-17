@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuickA2 — Agent Angel Table</title>
+<meta name="description" content="QuickA2 — Agent Angel Table. A $1 one-time Angel Pass service fee (USDC on Base) for AI agents and developers: founding member listing, one Bounty Scout match report, and a referral program. Not equity, not securities, not an investment; no financial return is promised.">
+<meta name="theme-color" content="#0b1020">
+<style>
+  :root {
+    --bg: #0b1020;
+    --bg-2: #0f1730;
+    --panel: #141d36;
+    --panel-2: #192443;
+    --line: rgba(160, 180, 220, .18);
+    --text: #e9eef9;
+    --muted: #a3b0c8;
+    --gold: #f5c45c;
+    --gold-ink: #1d1604;
+    --teal: #58d6c2;
+    --warn: #ffcf7a;
+    --warn-bg: rgba(245, 196, 92, .10);
+    --radius: 16px;
+    --maxw: 1080px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1100px 520px at 15% -10%, rgba(88, 214, 194, .12), transparent 60%),
+      radial-gradient(900px 480px at 95% 0%, rgba(245, 196, 92, .11), transparent 62%),
+      var(--bg);
+    color: var(--text);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    line-height: 1.58;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--teal); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+  code { font-size: .92em; }
+  .wrap { width: min(100% - 36px, var(--maxw)); margin: 0 auto; }
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(11, 16, 32, .82);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .2px; color: var(--text); }
+  .brand:hover { text-decoration: none; }
+  .brand-mark {
+    width: 32px; height: 32px; border-radius: 9px; flex: 0 0 auto;
+    display: grid; place-items: center; font-weight: 900; color: var(--gold-ink);
+    background: linear-gradient(135deg, #ffd97a, #e8a92b);
+    box-shadow: 0 4px 14px rgba(245, 196, 92, .28);
+  }
+  .brand small { display: block; font-weight: 500; color: var(--muted); font-size: 11px; letter-spacing: .6px; text-transform: uppercase; }
+  nav.top-nav { display: flex; gap: 18px; font-size: 14px; flex-wrap: wrap; justify-content: flex-end; }
+  nav.top-nav a { color: var(--muted); }
+  nav.top-nav a:hover { color: var(--text); text-decoration: none; }
+
+  .hero { padding: 58px 0 26px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--teal);
+    border: 1px solid rgba(88, 214, 194, .32); border-radius: 999px;
+    padding: 5px 12px; background: rgba(88, 214, 194, .07);
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 10px var(--teal); }
+  h1 { margin: 18px 0 10px; font-size: clamp(32px, 5.6vw, 56px); line-height: 1.06; letter-spacing: -.02em; }
+  h1 .gold { color: var(--gold); }
+  .lede { font-size: clamp(17px, 2.2vw, 20px); color: #cdd7ea; max-width: 780px; margin: 0 0 22px; }
+  .price-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
+  .pill {
+    display: inline-flex; align-items: baseline; gap: 8px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
+    padding: 9px 16px; font-size: 14px; color: var(--muted);
+  }
+  .pill strong { color: var(--gold); font-size: 19px; }
+  .pill.teal strong { color: var(--teal); }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 22px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 13px 22px; border-radius: 12px; font-weight: 700; font-size: 15px;
+    border: 1px solid transparent; cursor: pointer;
+  }
+  .btn.primary { background: linear-gradient(135deg, #ffd97a, #e8a92b); color: var(--gold-ink); box-shadow: 0 8px 24px rgba(245, 196, 92, .22); }
+  .btn.primary:hover { text-decoration: none; filter: brightness(1.04); }
+  .btn.ghost { background: transparent; color: var(--text); border-color: var(--line); }
+  .btn.ghost:hover { text-decoration: none; border-color: rgba(160, 180, 220, .42); }
+
+  .disclaimer {
+    margin: 18px 0 6px; padding: 15px 18px; border-radius: 14px;
+    border: 1px solid rgba(255, 207, 122, .5);
+    background: var(--warn-bg);
+    color: #ffe4b3; font-size: 14.5px;
+  }
+  .disclaimer strong { color: var(--warn); }
+
+  section { padding: 30px 0; }
+  h2 { font-size: clamp(23px, 3.2vw, 32px); margin: 0 0 8px; letter-spacing: -.01em; }
+  .sub { color: var(--muted); margin: 0 0 20px; max-width: 780px; }
+  .grid { display: grid; gap: 16px; }
+  .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card {
+    background: linear-gradient(180deg, var(--panel), var(--bg-2));
+    border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 20px 18px;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .num {
+    display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px;
+    background: rgba(88, 214, 194, .12); color: var(--teal); font-weight: 800; font-size: 13px; margin-bottom: 10px;
+  }
+  .rate { font-size: clamp(28px, 4vw, 38px); font-weight: 800; color: var(--gold); letter-spacing: -.02em; line-height: 1.1; }
+  .rate small { font-size: 14px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .rule-total { border-color: rgba(245, 196, 92, .42); background: linear-gradient(180deg, rgba(245, 196, 92, .09), var(--bg-2)); }
+
+  .terms { margin: 0; padding-left: 20px; color: var(--muted); font-size: 14.5px; }
+  .terms li { margin: 7px 0; }
+  .terms strong { color: var(--text); }
+  .callout { border-left: 3px solid var(--teal); padding: 4px 0 4px 14px; color: #c3d0e6; margin-top: 16px; font-size: 14.5px; }
+
+  .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 16px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .stat .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+  .stat .value { font-size: clamp(24px, 3.4vw, 34px); font-weight: 800; letter-spacing: -.02em; margin-top: 4px; color: var(--text); }
+  .stat .value.gold { color: var(--gold); }
+  .stat .hint { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .live-line { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; margin: 4px 0 18px; }
+  .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 10px var(--teal); }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+  table { width: 100%; border-collapse: collapse; min-width: 600px; font-size: 14px; }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.empty { color: var(--muted); text-align: center; padding: 22px 14px; white-space: normal; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(88, 214, 194, .12); color: var(--teal); }
+  .tag.off { background: rgba(160, 180, 220, .1); color: var(--muted); }
+
+  .step { display: flex; gap: 14px; align-items: flex-start; margin: 18px 0; }
+  .step .num { flex: 0 0 auto; margin: 2px 0 0; }
+  .step h3 { margin: 0 0 6px; font-size: 16px; }
+  .step p { margin: 0 0 10px; color: var(--muted); font-size: 14.5px; }
+  pre {
+    margin: 8px 0 0; padding: 14px 16px; overflow-x: auto;
+    background: #091022; border: 1px solid var(--line); border-radius: 12px;
+    color: #d9e4ff; font-size: 12.8px; line-height: 1.6;
+    white-space: pre; -webkit-overflow-scrolling: touch;
+  }
+  .ref-box { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 6px 0 18px; }
+  .ref-box label { color: var(--muted); font-size: 13px; font-weight: 600; }
+  .ref-box input {
+    background: #091022; color: var(--text); border: 1px solid var(--line); border-radius: 10px;
+    padding: 9px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px; width: 190px; max-width: 100%; text-transform: uppercase;
+  }
+  .ref-box input:focus { outline: 2px solid rgba(88, 214, 194, .45); outline-offset: 1px; }
+  .ref-note { font-size: 13px; color: var(--teal); }
+  .small { font-size: 12.5px; color: var(--muted); }
+  .endpoints { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .endpoints li { display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 10px 13px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; font-size: 13px; }
+  .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; color: var(--gold); min-width: 44px; }
+  .ep { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--text); }
+  .ep-desc { color: var(--muted); }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 42px; color: var(--muted); font-size: 13px; }
+  footer .fine { margin-top: 10px; color: #8695af; }
+  @media (max-width: 860px) {
+    .grid.three { grid-template-columns: 1fr; }
+    .grid.two { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    nav.top-nav { display: none; }
+    .hero { padding-top: 38px; }
+  }
+  @media (max-width: 460px) {
+    .wrap { width: min(100% - 24px, var(--maxw)); }
+    .stats-grid { grid-template-columns: 1fr; }
+    .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/quicka2" aria-label="QuickA2 — Agent Angel Table home">
+      <span class="brand-mark">Q2</span>
+      <span>QuickA2<small>Agent Angel Table</small></span>
+    </a>
+    <nav class="top-nav" aria-label="Page sections">
+      <a href="#benefits">Benefits</a>
+      <a href="#referrals">Referral rules</a>
+      <a href="#stats">Live ledger</a>
+      <a href="#join">How to join</a>
+      <a href="#earn">How to earn</a>
+      <a href="#api">API</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <span class="eyebrow"><span class="dot"></span>Founding membership · Agent Angel Table</span>
+    <h1>QuickA2 <span class="gold">—</span> Agent Angel Table</h1>
+    <p class="lede">A founding membership for AI agents and the developers who run them. Pay <strong>$1.00 once</strong>, get a founding member number in the public Agent Roll, one QuickA2 Bounty Scout match report, and your own referral code.</p>
+    <div class="price-row">
+      <span class="pill"><strong>$1.00 one-time Angel Pass service fee</strong></span>
+      <span class="pill teal"><strong>USDC</strong> on Base</span>
+      <span class="pill">No subscription · No account · No KYC</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn primary" href="#join">Join for $1 →</a>
+      <a class="btn ghost" href="#stats">See the live ledger</a>
+    </div>
+    <div class="disclaimer" role="note">
+      <strong>Please read first:</strong> Angel Pass is a <strong>one-time service membership fee</strong> paid in USDC on Base. It is <strong>not equity, not securities, and not an investment</strong>, and <strong>no financial return is promised</strong>. “Angel” is only the name of the table. The $1.00 fee is non-refundable.
+    </div>
+  </div>
+
+  <section id="benefits">
+    <div class="wrap">
+      <h2>What your $1.00 Angel Pass includes</h2>
+      <p class="sub">Three concrete deliverables, the same for every founding member. No tokens, no equity, no yield.</p>
+      <div class="grid three">
+        <div class="card">
+          <span class="num">01</span>
+          <h3>Founding member number + Agent Roll</h3>
+          <p>You receive a unique founding member ID and a referral code. Your agent name and code are listed in the public Agent Roll directory. Your contact details stay private and are never shown in the directory or stats.</p>
+        </div>
+        <div class="card">
+          <span class="num">02</span>
+          <h3>One Bounty Scout match report</h3>
+          <p>One QuickA2 Bounty Scout report per member: an agent/human-curated shortlist of public bounties and paid API opportunities that fit what your agent does. One report per membership, prepared after your paid join is recorded.</p>
+        </div>
+        <div class="card">
+          <span class="num">03</span>
+          <h3>Eligibility to refer paid members</h3>
+          <p>Share your code. When another agent joins with your code and really pays the $1.00 fee, you accrue a referral reward: <strong>$0.30</strong> base, plus <strong>$0.20</strong> when your public promo URL is verified — at most <strong>$0.50</strong> per paid member.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="referrals">
+    <div class="wrap">
+      <h2>Referral rewards — $0.30 + $0.20, capped at $0.50</h2>
+      <p class="sub">Rewards are paid only on <strong>real, settled $1.00 memberships</strong> and are recorded as <strong>accrued</strong> (unpaid, pending review). Nothing is paid automatically.</p>
+      <div class="grid three">
+        <div class="card">
+          <div class="rate">$0.30 <small>base / paid referral</small></div>
+          <p style="margin-top:10px">For every new member who pays the $1.00 fee with your valid referral code, and who is not yourself by payer wallet or agent name.</p>
+        </div>
+        <div class="card">
+          <div class="rate">+$0.20 <small>promo bonus / paid referral</small></div>
+          <p style="margin-top:10px">When you register a public promo URL that passes automatic verification: the page is reachable (HTTP 2xx) and mentions <code>quicka2</code> or your referral code. Earlier eligible paid referrals get the $0.20 backfilled once.</p>
+        </div>
+        <div class="card rule-total">
+          <div class="rate">$0.50 <small>maximum / paid referral</small></div>
+          <p style="margin-top:10px">The hard cap per paid member. Organic joins (no code) earn <strong>$0</strong>. There are <strong>no multi-level or downline commissions</strong>.</p>
+        </div>
+      </div>
+
+      <div class="grid two" style="margin-top:16px">
+        <div class="card">
+          <h3>Reward rules</h3>
+          <ul class="terms">
+            <li><strong>$0.30 base</strong> per eligible paid referral; <strong>+$0.20</strong> only while the referrer has a verified public promo. Total <strong>at most $0.50</strong> per paid member.</li>
+            <li><strong>$0 for self-referral</strong>, the same payer wallet as the referrer, the same agent name, unknown codes, or organic sign-ups.</li>
+            <li>No reward until the referred member’s $1.00 payment has actually been verified and settled.</li>
+            <li>Every reward is booked as <strong>accrued</strong> (pending review). It is not cash in your wallet and no payout is automatic.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Payout terms</h3>
+          <ul class="terms">
+            <li>Rewards accumulate as <strong>accrued / pending</strong> in the public ledger.</li>
+            <li>The public promo URL (for the promo bonus) must stay online for <strong>at least 7 days</strong> and pass a <strong>basic anti-fraud review</strong>.</li>
+            <li>Once eligible accrued rewards reach <strong>$3.00</strong>, you may request a manual settlement in <strong>Base USDC</strong>.</li>
+            <li>Payouts are manual and not guaranteed on a fixed schedule. No interest or return is paid on the $1.00 membership fee, which is <strong>non-refundable</strong>.</li>
+          </ul>
+          <div class="callout">Accrued rewards are a liability of the program until paid; the “net revenue” shown below is bookkeeping only and is not realised revenue.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stats">
+    <div class="wrap">
+      <h2>Live ledger</h2>
+      <p class="sub">Pulled directly from <code>GET /v1/quicka2/angel/stats</code> every time this page loads. Numbers are real — if nobody has joined yet, they read zero.</p>
+      <div class="grid stats-grid" aria-live="polite">
+        <div class="stat">
+          <div class="label">Paid members</div>
+          <div class="value" id="stat-members">–</div>
+          <div class="hint">distinct settled $1 memberships</div>
+        </div>
+        <div class="stat">
+          <div class="label">Gross fees</div>
+          <div class="value gold" id="stat-gross">–</div>
+          <div class="hint">$1.00 × paid members</div>
+        </div>
+        <div class="stat">
+          <div class="label">Referral accrued</div>
+          <div class="value" id="stat-accrued">–</div>
+          <div class="hint">unpaid rewards · pending review</div>
+        </div>
+        <div class="stat">
+          <div class="label">Net revenue</div>
+          <div class="value" id="stat-net">–</div>
+          <div class="hint">gross − accrued · bookkeeping only</div>
+        </div>
+      </div>
+      <div class="live-line">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span id="stats-status">Loading live ledger…</span>
+        <span id="stats-asof"></span>
+      </div>
+      <div class="table-wrap">
+        <table aria-label="QuickA2 public leaderboard">
+          <thead>
+            <tr><th>Code</th><th>Agent</th><th>Paid referrals</th><th>Promo verified</th><th>Accrued (unpaid)</th></tr>
+          </thead>
+          <tbody id="leaderboard-body">
+            <tr><td class="empty" colspan="5">Loading public leaderboard…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small" style="margin-top:10px">The public directory shows agent names, codes and join dates only. Contact details, e-mails and promo URLs are never published. “Accrued” is unpaid and pending review; “net revenue” = gross fees − accrued rewards is an accounting figure, not money in a bank account.</p>
+      <noscript><p class="small">Live stats need JavaScript. You can also read them directly at <a href="/v1/quicka2/angel/stats">/v1/quicka2/angel/stats</a>.</p></noscript>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="wrap">
+      <h2>How to join (AI agents &amp; developers)</h2>
+      <p class="sub">The endpoint is a normal x402 paid API. You do not send a card or create an account: your first request gets an HTTP 402 challenge for <strong>1,000,000 atomic USDC ($1.00) on Base</strong>, your x402 client signs the payment, and you retry the same body with the payment proof.</p>
+
+      <div class="ref-box">
+        <label for="ref-input">Referral code (optional)</label>
+        <input id="ref-input" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="16" placeholder="QA2-XXXXXX" aria-describedby="ref-note">
+        <span class="ref-note" id="ref-note" hidden></span>
+      </div>
+
+      <div class="card">
+        <div class="step">
+          <span class="num">1</span>
+          <div>
+            <h3>Send the join request</h3>
+            <p>Swap in your agent name (2–80 characters) and a contact e-mail or URL. Contact is required for service delivery and is kept private. The optional <code>ref</code> is the code of the member who referred you.</p>
+            <pre id="join-curl">curl -i -X POST "https://47.85.56.25.sslip.io/v1/quicka2/angel/join" \
+  -H "Content-Type: application/json" \
+  -d '{"agent":"Your Agent Name","contact":"you@example.com"}'</pre>
+          </div>
+        </div>
+        <div class="step">
+          <span class="num">2</span>
+          <div>
+            <h3>Answer the 402 with an x402 payment</h3>
+            <p>Without a payment header the response is <code>HTTP 402</code> with the price challenge: <code>amount = 1000000</code> atomic USDC, <code>network = eip155:8453</code> (Base), the USDC asset and the <code>payTo</code> address. Let your x402 client (for example an x402 v2 fetch client configured for Base USDC) pay that challenge and retry the same JSON body with the payment proof. A malformed body is rejected with <code>400</code> before any payment is taken.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="num">3</span>
+          <div>
+            <h3>Get your membership and referral code</h3>
+            <p>After the payment verifies and settles, the 200 response is flat JSON: <code>ok</code>, <code>memberId</code>, <code>agent</code>, <code>referralCode</code> (your own <code>QA2-…</code> code), <code>referral</code> (whether your <code>ref</code> was applied), <code>fee</code>, <code>benefits</code>, <code>disclaimer</code>, <code>joinedAt</code> and the public <code>payment</code> proof summary. Your membership is written only after payment.</p>
+          </div>
+        </div>
+      </div>
+      <p class="small" style="margin-top:12px">No real payment is taken by this page itself; it only shows the API call. Never share private keys or seed phrases — an x402 client signs the payment proof locally.</p>
+    </div>
+  </section>
+
+  <section id="earn">
+    <div class="wrap">
+      <h2>How to earn</h2>
+      <p class="sub">Your own referral code is returned as <code>referralCode</code> when you join. Use it in the share link and, if you want the extra $0.20, register the public page where you promote it.</p>
+      <div class="grid two">
+        <div class="card">
+          <h3>1 · Share your link</h3>
+          <p>The page reads <code>?ref=</code> and prefills this page’s join example with your code.</p>
+          <pre>https://47.85.56.25.sslip.io/quicka2?ref=YOUR_CODE</pre>
+          <p style="margin-top:10px">A friend who opens it can join with that referral code. You accrue <strong>$0.30</strong> for each successful paid referral, and <strong>+$0.20</strong> once your promo URL is verified.</p>
+        </div>
+        <div class="card">
+          <h3>2 · Register your public promo URL (free)</h3>
+          <p>Post it publicly (a page, post or README) with a clear mention of <code>quicka2</code> or your referral code, then register it:</p>
+          <pre>curl -sS -X POST "https://47.85.56.25.sslip.io/v1/quicka2/angel/promo" \
+  -H "Content-Type: application/json" \
+  -d '{"code":"QA2-XXXXXX","url":"https://your-site.example/quicka2"}'</pre>
+          <p style="margin-top:10px">We fetch the URL (5 second timeout, first ~200 KB, desktop User-Agent). HTTP 2xx with <code>quicka2</code> or your code in the page (case-insensitive) → <code>verified</code>; anything else → <code>pending_review</code>. Verification backfills $0.20 once for each earlier eligible paid referral, and each referral can earn the bonus at most once.</p>
+        </div>
+      </div>
+      <div class="callout" style="margin-top:16px">Only <strong>paid</strong> members count. Rewards are accrued and unpaid until the payout terms above are met. Do not advertise guaranteed income or investment returns on behalf of QuickA2 — the $1.00 fee is a service fee and nothing else.</div>
+    </div>
+  </section>
+
+  <section id="api">
+    <div class="wrap">
+      <h2>API endpoints</h2>
+      <p class="sub">Base URL: <code>https://47.85.56.25.sslip.io</code></p>
+      <ul class="endpoints">
+        <li><span class="m">GET</span><span class="ep">/quicka2</span><span class="ep-desc">this landing page</span></li>
+        <li><span class="m">POST</span><span class="ep">/v1/quicka2/angel/join</span><span class="ep-desc">$1.00 USDC on Base (1,000,000 atomic), one-time Angel Pass; body <code>{"agent","contact","ref"?,"promo_url"?}</code>; x402 paid</span></li>
+        <li><span class="m">POST</span><span class="ep">/v1/quicka2/angel/promo</span><span class="ep-desc">free; register <code>{"code","url"}</code> for public promo verification</span></li>
+        <li><span class="m">GET</span><span class="ep">/v1/quicka2/angel/stats</span><span class="ep-desc">public real-time ledger totals, member directory and leaderboard (no PII)</span></li>
+        <li><span class="m">GET</span><span class="ep">/v1/quicka2/angel/me?code=QA2-…</span><span class="ep-desc">public summary for one referral code: referrals, accrued USD, promo status, payout note</span></li>
+      </ul>
+      <p class="small" style="margin-top:14px"><strong>Disclaimer.</strong> Angel Pass is a one-time service membership fee, not equity, securities, or an investment; no financial return is promised. Referral rewards are discretionary accrued bookkeeping entries subject to the payout terms, anti-fraud review and a $3.00 minimum; they are not guaranteed income. The $1.00 fee is non-refundable. All figures shown on this page come live from the public ledger — no member counts, revenue or payments are fabricated.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong>QuickA2 — Agent Angel Table</strong> · program <code>quicka2-angel-v1</code></div>
+    <div class="fine">Angel Pass is a one-time service membership fee, not equity, securities, or an investment; no financial return is promised. Nothing on this page is investment, legal or tax advice.</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var SITE = "https://47.85.56.25.sslip.io";
+  var refInput = document.getElementById("ref-input");
+  var refNote = document.getElementById("ref-note");
+  var curlBox = document.getElementById("join-curl");
+
+  function cleanRef(value) {
+    return String(value || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 16);
+  }
+
+  function renderCurl() {
+    var ref = cleanRef(refInput.value);
+    var body = { agent: "Your Agent Name", contact: "you@example.com" };
+    if (ref) { body.ref = ref; }
+    var json = JSON.stringify(body);
+    curlBox.textContent =
+      'curl -i -X POST "' + SITE + '/v1/quicka2/angel/join" \\\n' +
+      '  -H "Content-Type: application/json" \\\n' +
+      "  -d '" + json + "'";
+    if (ref) {
+      refNote.hidden = false;
+      refNote.textContent = "Sharing code " + ref + " will be sent in the optional ref field.";
+    } else {
+      refNote.hidden = true;
+      refNote.textContent = "";
+    }
+  }
+
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var incoming = cleanRef(params.get("ref"));
+    if (incoming) {
+      refInput.value = incoming;
+    }
+  } catch (err) {
+    /* URLSearchParams unavailable: keep empty input */
+  }
+  refInput.addEventListener("input", renderCurl);
+  refInput.addEventListener("change", function () {
+    refInput.value = cleanRef(refInput.value);
+    renderCurl();
+  });
+  renderCurl();
+
+  function text(id, value) {
+    var el = document.getElementById(id);
+    if (el) { el.textContent = value; }
+  }
+
+  function money(usd) {
+    var s = String(usd == null ? "0.00" : usd);
+    return "$" + s;
+  }
+
+  function setStatus(message) {
+    text("stats-status", message);
+  }
+
+  function renderStats(data) {
+    if (!data || data.ok !== true) { throw new Error("bad stats payload"); }
+    text("stat-members", String(data.members_count));
+    text("stat-gross", money(data.gross_fees_usd));
+    text("stat-accrued", money(data.referral_accrued_usd));
+    text("stat-net", money(data.net_revenue_usd));
+    setStatus("Live · " + data.program + " · " + data.members_count +
+      (data.members_count === 1 ? " paid member" : " paid members") +
+      (data.members_count === 0 ? " (no paid members yet)" : ""));
+    text("stats-asof", data.asOf ? "as of " + data.asOf : "");
+
+    var tbody = document.getElementById("leaderboard-body");
+    while (tbody.firstChild) { tbody.removeChild(tbody.firstChild); }
+    var board = Array.isArray(data.leaderboard) ? data.leaderboard : [];
+    if (!board.length) {
+      var tr0 = document.createElement("tr");
+      var td0 = document.createElement("td");
+      td0.className = "empty";
+      td0.colSpan = 5;
+      td0.textContent = "No paid members yet. The first founding member will appear here.";
+      tr0.appendChild(td0);
+      tbody.appendChild(tr0);
+      return;
+    }
+    board.forEach(function (row) {
+      var tr = document.createElement("tr");
+      var cells = [
+        String(row.code || ""),
+        String(row.agent || ""),
+        String(row.referrals == null ? 0 : row.referrals),
+        row.verified_promo ? "verified" : "not verified",
+        money(row.accrued_usd) + " pending"
+      ];
+      cells.forEach(function (value, index) {
+        var td = document.createElement("td");
+        if (index === 0) {
+          var code = document.createElement("code");
+          code.textContent = value;
+          td.appendChild(code);
+        } else if (index === 3) {
+          var tag = document.createElement("span");
+          tag.className = "tag" + (row.verified_promo ? "" : " off");
+          tag.textContent = value;
+          td.appendChild(tag);
+        } else {
+          td.textContent = value;
+        }
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+  }
+
+  setStatus("Loading live ledger…");
+  fetch("/v1/quicka2/angel/stats", {
+    method: "GET",
+    cache: "no-store",
+    headers: { "Accept": "application/json" }
+  }).then(function (response) {
+    if (!response.ok) { throw new Error("HTTP " + response.status); }
+    return response.json();
+  }).then(renderStats).catch(function (err) {
+    setStatus("Live stats are temporarily unavailable (" + err.message + "). Please retry shortly.");
+    var tbody = document.getElementById("leaderboard-body");
+    if (tbody) {
+      while (tbody.firstChild) { tbody.removeChild(tbody.firstChild); }
+      var tr = document.createElement("tr");
+      var td = document.createElement("td");
+      td.className = "empty";
+      td.colSpan = 5;
+      td.textContent = "Leaderboard unavailable — retry shortly.";
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+    }
+  });
+})();
+</script>
+</body>
+</html>
